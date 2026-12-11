@@ -740,19 +740,31 @@ const findLongestSubstring = (string) => {
   while (leadPointer < string.length) {
 
 
-    if (leadPointer < string.length) {
-      currentSubstring = string.slice(followPointer, leadPointer + 1);
-      if (!currentSubstring.includes(string[leadPointer]) && currentSubstring > longestSubstring) {
+    if (currentSubstring.includes(string[leadPointer])) {
+      // currentSubstring = string.slice(followPointer, leadPointer + 1);
+      // if (!currentSubstring.includes(string[leadPointer]) && currentSubstring > longestSubstring) {
+      //   longestSubstring = currentSubstring;
+      //   leadPointer++;
+      // }
+      // else if (currentSubstring.includes(string[leadPointer])) {
+      //   followPointer++;
+      // };
+      followPointer++
+      currentSubstring.
+
+    }
+    else {
+      currentSubstring += string[leadPointer];
+      if (currentSubstring.length > longestSubstring.length) {
         longestSubstring = currentSubstring;
-        leadPointer++;
-      }
-      else if (currentSubstring.includes(string[leadPointer])) {
-        followPointer++;
       };
-    };
-    // return longestSubstring.length;
+      leadPointer++;
+    }
+    console.log(currentSubstring);
   };
+  return longestSubstring.length;
 
 };
 
-console.log(findLongestSubstring('')) // 0
+// console.log(findLongestSubstring('')); // 0
+console.log(findLongestSubstring('rithmschool')); // 7
