@@ -727,30 +727,20 @@ const minSubArrayLen = (array, targetSum) => {
 // Then if the next substring with all distinct characters is larger then the first update the longest substring length value, if not keep repeating this process until there is a longer substring or your lead variable reaches the end of the array.
 // Return the longest substring's length. 
 
-// Attempt 1
+// My Attempt 1
 
 const findLongestSubstring = (string) => {
   let longestSubstring = '';
   let currentSubstring = '';
   let leadPointer = 0;
-  let followPointer = 0;
 
   if (string.length === 0) return 0;
 
   while (leadPointer < string.length) {
 
     if (currentSubstring.includes(string[leadPointer])) {
-      // currentSubstring = string.slice(followPointer, leadPointer + 1);
-      // if (!currentSubstring.includes(string[leadPointer]) && currentSubstring > longestSubstring) {
-      //   longestSubstring = currentSubstring;
-      //   leadPointer++;
-      // }
-      // else if (currentSubstring.includes(string[leadPointer])) {
-      //   followPointer++;
-      // };
-      followPointer++
       currentSubstring = currentSubstring.slice(1);
-      console.log(currentSubstring);
+      // console.log(currentSubstring);
     }
     else {
       currentSubstring += string[leadPointer];
@@ -759,12 +749,16 @@ const findLongestSubstring = (string) => {
         longestSubstring = currentSubstring;
       };
     };
-    console.log(currentSubstring);
+    // console.log(currentSubstring);
 
   };
   return longestSubstring.length;
-
 };
 
-// console.log(findLongestSubstring('')); // 0
+console.log(findLongestSubstring('')); // 0
 console.log(findLongestSubstring('rithmschool')); // 7
+console.log(findLongestSubstring('thisisawesome')) // 6
+console.log(findLongestSubstring('thecatinthehat')) // 7
+console.log(findLongestSubstring('bbbbbb')) // 1
+console.log(findLongestSubstring('longestsubstring')) // 8
+console.log(findLongestSubstring('thisishowwedoit')) // 6
