@@ -730,14 +730,14 @@ const minSubArrayLen = (array, targetSum) => {
 // Attempt 1
 
 const findLongestSubstring = (string) => {
-  const longestSubstring = '';
-  const currentSubstring = '';
-  const leadPointer = 0;
-  const followPointer = 0;
+  let longestSubstring = '';
+  let currentSubstring = '';
+  let leadPointer = 0;
+  let followPointer = 0;
 
   while (leadPointer < string.length) {
     if (!string) return 0;
-    
+
     if (leadPointer < string.length) {
       currentSubstring = string.slice(followPointer, leadPointer + 1);
       if (!currentSubstring.includes(string[leadPointer]) && currentSubstring > longestSubstring) {
@@ -752,3 +752,5 @@ const findLongestSubstring = (string) => {
   };
 
 };
+
+console.log(findLongestSubstring('asdf')) // 0
