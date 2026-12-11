@@ -735,8 +735,10 @@ const findLongestSubstring = (string) => {
   let leadPointer = 0;
   let followPointer = 0;
 
+  if (string.length === 0) return 0;
+
   while (leadPointer < string.length) {
-    if (!string) return 0;
+
 
     if (leadPointer < string.length) {
       currentSubstring = string.slice(followPointer, leadPointer + 1);
@@ -748,9 +750,9 @@ const findLongestSubstring = (string) => {
         followPointer++;
       };
     };
-    return longestSubstring.length;
+    // return longestSubstring.length;
   };
 
 };
 
-console.log(findLongestSubstring('asdf')) // 0
+console.log(findLongestSubstring('')) // 0
