@@ -715,7 +715,7 @@ const minSubArrayLen = (array, targetSum) => {
 
 // Pseudocode:
 // First create 2 variable for 2 pointers
-// Then create a longest subString variable to store the longest current substring.
+// Then create a longest subString variable to store the longest substring.
 // Then create a current substring folder to store the current substring you are looking at to be able to compare the curr substring for unique characters before deciding if it's longer than longest substring
 // Create a lead and a follow variable to manage the pointers
 // Then move the lead pointer to the right and check the current substring between lead and follow pointers for a duplicate
@@ -736,7 +736,8 @@ const findLongestSubstring = (string) => {
   const followPointer = 0;
 
   while (leadPointer < string.length) {
-
+    if (!string) return 0;
+    
     if (leadPointer < string.length) {
       currentSubstring = string.slice(followPointer, leadPointer + 1);
       if (!currentSubstring.includes(string[leadPointer]) && currentSubstring > longestSubstring) {
