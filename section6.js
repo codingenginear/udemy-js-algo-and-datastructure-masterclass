@@ -739,7 +739,6 @@ const findLongestSubstring = (string) => {
 
   while (leadPointer < string.length) {
 
-
     if (currentSubstring.includes(string[leadPointer])) {
       // currentSubstring = string.slice(followPointer, leadPointer + 1);
       // if (!currentSubstring.includes(string[leadPointer]) && currentSubstring > longestSubstring) {
@@ -750,17 +749,18 @@ const findLongestSubstring = (string) => {
       //   followPointer++;
       // };
       followPointer++
-      currentSubstring.
-
+      currentSubstring = currentSubstring.slice(1);
+      console.log(currentSubstring);
     }
     else {
       currentSubstring += string[leadPointer];
+      leadPointer++;
       if (currentSubstring.length > longestSubstring.length) {
         longestSubstring = currentSubstring;
       };
-      leadPointer++;
-    }
+    };
     console.log(currentSubstring);
+
   };
   return longestSubstring.length;
 
