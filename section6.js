@@ -756,7 +756,7 @@ const findLongestSubstring = (string) => {
   return longestSubstring.length;
 };
 
-// Courses Soltion
+// Course Solution
 
 // function findLongestSubstring(str) {
 //   let longest = 0;
